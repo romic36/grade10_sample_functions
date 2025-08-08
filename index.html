@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Functions in a Webpage</title>
+    <!-- Use Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* A light gray background */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-3xl">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">Interactive Functions</h1>
+        <p class="text-center text-gray-600 mb-8">
+            This page demonstrates the Python functions in a live, interactive environment.
+            Enter values and click the buttons to see the results!
+        </p>
+
+        <!-- Function 1: Greet User -->
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">1. Greet User</h2>
+            <div class="flex flex-col sm:flex-row items-center sm:space-x-4">
+                <input id="greet-name-input" type="text" placeholder="Enter your name" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <button id="greet-button" class="bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 w-full sm:w-auto">Greet</button>
+            </div>
+            <p id="greet-result" class="mt-4 text-gray-800 font-medium"></p>
+        </div>
+
+        <!-- Function 2: Calculate Circle Area -->
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">2. Calculate Circle Area</h2>
+            <div class="flex flex-col sm:flex-row items-center sm:space-x-4">
+                <input id="circle-radius-input" type="number" placeholder="Enter radius" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <button id="circle-area-button" class="bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 w-full sm:w-auto">Calculate Area</button>
+            </div>
+            <p id="circle-area-result" class="mt-4 text-gray-800 font-medium"></p>
+        </div>
+
+        <!-- Function 3: Add Two Numbers -->
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">3. Add Two Numbers</h2>
+            <div class="flex flex-col sm:flex-row items-center sm:space-x-4">
+                <input id="add-num1-input" type="number" placeholder="Enter first number" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <input id="add-num2-input" type="number" placeholder="Enter second number" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <button id="add-numbers-button" class="bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 w-full sm:w-auto">Add</button>
+            </div>
+            <p id="add-result" class="mt-4 text-gray-800 font-medium"></p>
+        </div>
+
+        <!-- Function 4: Check Even/Odd -->
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">4. Check Even/Odd</h2>
+            <div class="flex flex-col sm:flex-row items-center sm:space-x-4">
+                <input id="even-odd-input" type="number" placeholder="Enter a number" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <button id="even-odd-button" class="bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 w-full sm:w-auto">Check</button>
+            </div>
+            <p id="even-odd-result" class="mt-4 text-gray-800 font-medium"></p>
+        </div>
+
+        <!-- Function 5: Celsius to Fahrenheit -->
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">5. Celsius to Fahrenheit</h2>
+            <div class="flex flex-col sm:flex-row items-center sm:space-x-4">
+                <input id="celsius-input" type="number" placeholder="Enter Celsius temp" class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2 sm:mb-0">
+                <button id="celsius-button" class="bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 w-full sm:w-auto">Convert</button>
+            </div>
+            <p id="celsius-result" class="mt-4 text-gray-800 font-medium"></p>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript versions of the Python functions
+        // This makes the webpage interactive and demonstrates the same logic.
+
+        // Function 1: Greet User
+        const greetButton = document.getElementById('greet-button');
+        const greetNameInput = document.getElementById('greet-name-input');
+        const greetResult = document.getElementById('greet-result');
+
+        greetButton.addEventListener('click', () => {
+            const name = greetNameInput.value;
+            if (name) {
+                greetResult.textContent = `Hello, ${name}! Welcome to the world of Python functions.`;
+            } else {
+                greetResult.textContent = "Please enter your name.";
+            }
+        });
+
+        // Function 2: Calculate Circle Area
+        const circleAreaButton = document.getElementById('circle-area-button');
+        const circleRadiusInput = document.getElementById('circle-radius-input');
+        const circleAreaResult = document.getElementById('circle-area-result');
+
+        circleAreaButton.addEventListener('click', () => {
+            const radius = parseFloat(circleRadiusInput.value);
+            if (!isNaN(radius) && radius >= 0) {
+                const area = Math.PI * radius * radius;
+                circleAreaResult.textContent = `The area of a circle with radius ${radius} is ${area.toFixed(2)}.`;
+            } else {
+                circleAreaResult.textContent = "Please enter a valid, non-negative radius.";
+            }
+        });
+
+        // Function 3: Add Two Numbers
+        const addNumbersButton = document.getElementById('add-numbers-button');
+        const addNum1Input = document.getElementById('add-num1-input');
+        const addNum2Input = document.getElementById('add-num2-input');
+        const addResult = document.getElementById('add-result');
+
+        addNumbersButton.addEventListener('click', () => {
+            const num1 = parseFloat(addNum1Input.value);
+            const num2 = parseFloat(addNum2Input.value);
+            if (!isNaN(num1) && !isNaN(num2)) {
+                const sum = num1 + num2;
+                addResult.textContent = `The sum of ${num1} and ${num2} is ${sum}.`;
+            } else {
+                addResult.textContent = "Please enter two valid numbers.";
+            }
+        });
+
+        // Function 4: Check Even/Odd
+        const evenOddButton = document.getElementById('even-odd-button');
+        const evenOddInput = document.getElementById('even-odd-input');
+        const evenOddResult = document.getElementById('even-odd-result');
+
+        evenOddButton.addEventListener('click', () => {
+            const number = parseInt(evenOddInput.value);
+            if (!isNaN(number)) {
+                if (number % 2 === 0) {
+                    evenOddResult.textContent = `The number ${number} is even.`;
+                } else {
+                    evenOddResult.textContent = `The number ${number} is odd.`;
+                }
+            } else {
+                evenOddResult.textContent = "Please enter a valid integer.";
+            }
+        });
+
+        // Function 5: Celsius to Fahrenheit
+        const celsiusButton = document.getElementById('celsius-button');
+        const celsiusInput = document.getElementById('celsius-input');
+        const celsiusResult = document.getElementById('celsius-result');
+
+        celsiusButton.addEventListener('click', () => {
+            const celsiusTemp = parseFloat(celsiusInput.value);
+            if (!isNaN(celsiusTemp)) {
+                const fahrenheitTemp = (celsiusTemp * 9/5) + 32;
+                celsiusResult.textContent = `${celsiusTemp} degrees Celsius is ${fahrenheitTemp.toFixed(2)} degrees Fahrenheit.`;
+            } else {
+                celsiusResult.textContent = "Please enter a valid temperature in Celsius.";
+            }
+        });
+    </script>
+</body>
+</html>
